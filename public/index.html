@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.R.V.I.S. | Personal AI</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="background-grid"></div>
+
+    <header>
+        <div class="brand">
+            <span class="brand-icon">◈</span>
+            <div>
+                <h1>J.A.R.V.I.S.</h1>
+                <p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+            </div>
+        </div>
+        <div class="status">
+            <span class="status-dot"></span>
+            <span id="statusText">SYSTEM ONLINE</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="reactor-section">
+            <div class="system-label">PERSONAL AI INTERFACE</div>
+
+            <div class="reactor" id="reactor">
+                <div class="ring ring-one"></div>
+                <div class="ring ring-two"></div>
+                <div class="ring ring-three"></div>
+                <div class="reactor-core">
+                    <div class="core-inner"></div>
+                </div>
+            </div>
+
+            <h2 id="assistantState">AT YOUR SERVICE</h2>
+            <p id="assistantSubtitle">Good day, sir. How may I assist you?</p>
+
+            <button id="micButton" class="mic-button" aria-label="Start voice input">
+                <span>🎙</span>
+            </button>
+            <p class="mic-hint" id="micHint">CLICK TO SPEAK</p>
+        </section>
+
+        <section class="chat-section">
+            <div class="chat-heading">
+                <div>
+                    <h3>COMMUNICATION CHANNEL</h3>
+                    <p>ENCRYPTED AI SESSION</p>
+                </div>
+                <button id="clearButton">CLEAR</button>
+            </div>
+
+            <div id="messages" class="messages" aria-live="polite">
+                <div class="message assistant-message">
+                    <span class="message-label">JARVIS</span>
+                    Good day, sir. All systems are operational.
+                </div>
+            </div>
+
+            <form id="chatForm">
+                <input
+                    id="messageInput"
+                    type="text"
+                    placeholder="Ask JARVIS anything..."
+                    autocomplete="off"
+                    maxlength="4000"
+                >
+                <button type="submit" id="sendButton">SEND ↗</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <span>J.A.R.V.I.S. WEB INTERFACE</span>
+        <span>VOICE: EN-GB-RYAN</span>
+        <span>VERSION 2.0</span>
+    </footer>
+
+    <script src="/script.js"></script>
+</body>
+</html>

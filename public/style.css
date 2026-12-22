@@ -1,0 +1,360 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+    --cyan: #00d9ff;
+    --blue: #0879ff;
+    --bg: #03080e;
+    --panel: rgba(5, 20, 32, 0.88);
+    --muted: #7394a8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: #e8faff;
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+}
+
+.background-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(rgba(0, 217, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 217, 255, .035) 1px, transparent 1px);
+    background-size: 45px 45px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 7%;
+    border-bottom: 1px solid rgba(0, 217, 255, .15);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-icon {
+    color: var(--cyan);
+    font-size: 36px;
+}
+
+.brand h1 {
+    font: 600 20px 'Orbitron', sans-serif;
+    letter-spacing: 4px;
+}
+
+.brand p, .status, .system-label, .mic-hint,
+.chat-heading p, footer {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #65ffbb;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #65ffbb;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #65ffbb;
+}
+
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 55px 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.reactor-section {
+    text-align: center;
+}
+
+.system-label {
+    color: var(--cyan);
+    margin-bottom: 35px;
+}
+
+.reactor {
+    width: 290px;
+    height: 290px;
+    position: relative;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    filter: drop-shadow(0 0 22px rgba(0, 217, 255, .3));
+}
+
+.ring {
+    position: absolute;
+    border: 2px solid var(--cyan);
+    border-radius: 50%;
+}
+
+.ring-one {
+    inset: 5px;
+    border-left-color: transparent;
+    animation: rotate 12s linear infinite;
+}
+
+.ring-two {
+    inset: 25px;
+    border-right-color: transparent;
+    border-style: dashed;
+    animation: rotate 8s linear infinite reverse;
+}
+
+.ring-three {
+    inset: 48px;
+    border-color: rgba(0, 217, 255, .45);
+    animation: pulse 3s ease-in-out infinite;
+}
+
+.reactor-core {
+    width: 112px;
+    height: 112px;
+    border: 4px solid #a7f6ff;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(0, 217, 255, .13);
+    box-shadow: 0 0 25px var(--cyan), inset 0 0 25px var(--cyan);
+}
+
+.core-inner {
+    width: 53px;
+    height: 53px;
+    background: #d9fbff;
+    border-radius: 50%;
+    box-shadow: 0 0 30px #00d9ff;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.08); opacity: .55; }
+}
+
+.reactor.listening {
+    filter: drop-shadow(0 0 35px #00ffbf);
+}
+
+.reactor.speaking {
+    filter: drop-shadow(0 0 40px #0879ff);
+}
+
+#assistantState {
+    font: 500 17px 'Orbitron', sans-serif;
+    letter-spacing: 3px;
+    margin-top: 28px;
+}
+
+#assistantSubtitle {
+    color: var(--muted);
+    margin-top: 10px;
+    font-size: 17px;
+}
+
+.mic-button {
+    width: 68px;
+    height: 68px;
+    border: 1px solid var(--cyan);
+    border-radius: 50%;
+    background: rgba(0, 217, 255, .1);
+    color: white;
+    font-size: 26px;
+    margin-top: 27px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0, 217, 255, .2);
+}
+
+.mic-button:hover {
+    background: rgba(0, 217, 255, .25);
+    box-shadow: 0 0 30px var(--cyan);
+}
+
+.mic-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.mic-hint {
+    margin-top: 12px;
+}
+
+.chat-section {
+    height: 490px;
+    background: var(--panel);
+    border: 1px solid rgba(0, 217, 255, .25);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    box-shadow: 0 0 45px rgba(0, 100, 160, .08);
+}
+
+.chat-heading {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(0, 217, 255, .2);
+    padding-bottom: 17px;
+}
+
+.chat-heading h3 {
+    font: 500 13px 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+}
+
+.chat-heading p {
+    margin-top: 7px;
+}
+
+#clearButton {
+    background: transparent;
+    border: 0;
+    color: var(--cyan);
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.message {
+    max-width: 90%;
+    padding: 12px 15px;
+    border-radius: 5px;
+    font-size: 16px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.assistant-message {
+    background: rgba(0, 217, 255, .07);
+    border-left: 2px solid var(--cyan);
+    align-self: flex-start;
+}
+
+.user-message {
+    background: rgba(8, 121, 255, .15);
+    border-right: 2px solid var(--blue);
+    align-self: flex-end;
+}
+
+.message-label {
+    display: block;
+    color: var(--cyan);
+    font: 11px 'Orbitron', sans-serif;
+    margin-bottom: 6px;
+}
+
+.user-message .message-label {
+    color: #75aaff;
+}
+
+#chatForm {
+    display: flex;
+    gap: 8px;
+    border-top: 1px solid rgba(0, 217, 255, .2);
+    padding-top: 15px;
+}
+
+#messageInput {
+    min-width: 0;
+    flex: 1;
+    background: rgba(0, 0, 0, .35);
+    border: 1px solid rgba(0, 217, 255, .2);
+    padding: 13px;
+    color: white;
+    outline: none;
+    font: 15px 'Rajdhani', sans-serif;
+}
+
+#messageInput:focus {
+    border-color: var(--cyan);
+}
+
+#sendButton {
+    background: var(--cyan);
+    border: none;
+    padding: 0 17px;
+    color: #001018;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#sendButton:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 7%;
+    border-top: 1px solid rgba(0, 217, 255, .15);
+}
+
+@media (max-width: 800px) {
+    main {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding-top: 35px;
+    }
+
+    .reactor {
+        width: 240px;
+        height: 240px;
+    }
+
+    .chat-section {
+        height: 450px;
+    }
+
+    footer {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    header {
+        padding: 20px 5%;
+    }
+
+    .brand h1 {
+        font-size: 16px;
+    }
+}
