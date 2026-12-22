@@ -135,11 +135,14 @@ async def voice(request: VoiceRequest):
     )
 
 
-BASE_DIR = Path(__file__).resolve().parent
-PUBLIC_DIR = BASE_DIR / "public"
+# Serve frontend locally.
+# On Vercel, static files are served automatically from /public.
+if not os.getenv("VERCEL"):
+    BASE_DIR = Path(__file__).resolve().parent
+    PUBLIC_DIR = BASE_DIR / "public"
 
-app.mount(
-    "/",
-    StaticFiles(directory=str(PUBLIC_DIR), html=True),
-    name="public"
-)
+    app.mount(
+        "/",
+        StaticFiles(directory=str(PUBLIC_DIR), html=True),
+        name="public"
+    )
